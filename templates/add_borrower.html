@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Add Borrower</h1>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Full name</label>
+      <input name="name" class="form-control" required>
+    </div>
+    <button class="btn btn-success" type="submit">Add</button>
+    <a class="btn btn-secondary" href="{{ url_for('borrowers') }}">Cancel</a>
+  </form>
+{% endblock %}

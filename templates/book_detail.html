@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>{{ book.title }}</h1>
+  <p class="text-muted">by {{ book.author }}</p>
+  <p>Available: <strong>{{ book.copies_available }}</strong> / {{ book.copies_total }}</p>
+
+  <hr>
+  <h4>Borrow this book</h4>
+  <form method="post" action="{{ url_for('borrow', book_id=book.id) }}" class="row g-2 align-items-end">
+    <div class="col-md-6">
+      <label class="form-label">Select borrower</label>
+      <select name="borrower_id" class="form-select">
+        <option value="">-- choose existing --</option>
+        {% for b in borrowers %}
+          <option value="{{ b.id }}">{{ b.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Or new borrower</label>
+      <input name="new_borrower" class="form-control" placeholder="Full name">
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100" type="submit">Borrow</button>
+    </div>
+  </form>
+
+  <hr>
+  <h4>Active borrowings</h4>
+  {% if active_borrowings %}
+    <ul class="list-group mb-3">
+      {% for br in active_borrowings %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ br.borrower.name }}</strong>
+            <div class="small text-muted">Borrowed: {{ br.borrow_date.strftime('%Y-%m-%d %H:%M') }}</div>
+          </div>
+          <form method="post" action="{{ url_for('return_book', borrowing_id=br.id) }}">
+            <button class="btn btn-sm btn-success">Return</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">No active borrowings.</p>
+  {% endif %}
+
+  <hr>
+  <h4>History</h4>
+  {% if history %}
+    <ul class="list-group">
+      {% for h in history %}
+        <li class="list-group-item">
+          <strong>{{ h.borrower.name }}</strong>
+          <div class="small text-muted">Borrowed: {{ h.borrow_date.strftime('%Y-%m-%d') }} {% if h.return_date %} — Returned: {{ h.return_date.strftime('%Y-%m-%d') }}{% else %} — <em>not returned</em>{% endif %}</div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">No history yet.</p>
+  {% endif %}
+
+{% endblock %}

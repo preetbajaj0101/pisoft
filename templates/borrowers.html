@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Borrowers</h1>
+    <a class="btn btn-primary" href="{{ url_for('add_borrower') }}">Add Borrower</a>
+  </div>
+
+  {% if borrowers %}
+    <div class="list-group">
+      {% for b in borrowers %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>{{ b.name }}</div>
+          <div class="text-muted small">Active: {{ b.borrowings|selectattr('return_date', 'equalto', None)|list|length }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No borrowers yet.</p>
+  {% endif %}
+{% endblock %}

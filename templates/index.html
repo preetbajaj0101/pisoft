@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    h1 {
+        color: #333;
+    }
+    .book-list {
+        list-style-type: none;
+        padding: 0;
+    }
+    .book-item {
+        margin-bottom: 10px;
+    }
+    .book-title {
+        font-weight: bold;
+    }
+    .book-author {
+        font-style: italic;
+    }
+    .bg {
+        background-color: #f9f9f9;
+        padding: 10px;
+        border-radius: 5px;
+    }
+</style>
+<body>
+    {% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Books</h1>
+    <a class="btn btn-primary" href="{{ url_for('add_book') }}">Add Book</a>
+  </div>
+
+  {% if books %}
+    <div class="list-group">
+      {% for book in books %}
+        <a href="{{ url_for('book_detail', book_id=book.id) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ book.title }}</strong> — <small class="text-muted">{{ book.author }}</small>
+          </div>
+          <span class="badge bg-secondary">{{ book.copies_available }} / {{ book.copies_total }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No books yet. Add one!</p>
+  {% endif %}
+{% endblock %}
+</body>
+</html>
